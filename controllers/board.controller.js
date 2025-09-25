@@ -1,51 +1,53 @@
 const boards = require(`../data/board.data.js`);
+const errorMessage = (res, message = "글을 찾을 수 없음") => {
+    res.status(404).send(message);
+};
 
 const getList = (req, res) => { res.render(`boards/list.html`, { boards }); };
 
 const getWrite = (req, res) => { res.render(`boards/write.html`); };
 
-const postWrite = (req, res) => {
-    const { user_id, title, content } = req.body;
+const postWrite = ({ body }, res) => {
+    const { user_id, title, content } = body;
     const now = new Date().toISOString().slice(0, 10);
 
     boards.push({
+        ...body,
         id: boards.length + 1,
         user_id,
         writer: "junsang",
         title,
         content,
-        hit: 0,
-        created_at: now,
-        updated_at: now,
+        created_at: now
     });
 
     res.redirect(`/boards`);
 };
 
-const getView = (req, res) => {
-    const { id } = req.params;
+const getView = ({ params }, res) => {
+    const { id } = params;
     const board = boards.find((board) => board.id == id);
 
-    if (!board) return res.status(404).send("게시글을 찾을 수 없습니다.");
+    if (!board) return errorMessage(res);
 
     board.hit += 1;
     res.render(`boards/view.html`, { board });
 };
 
-const getEdit = (req, res) => {
-    const { id } = req.params;
+const getEdit = ({ params }, res) => {
+    const { id } = params;
     const board = boards.find((board) => board.id == id);
 
-    if (!board) return res.status(404).send("수정할 게시글이 없습니다.");
+    if (!board) return errorMessage(res);
 
     res.render(`boards/edit.html`, { board });
 };
-const postEdit = (req, res) => {
-    const { id } = req.params;
-    const { title, content } = req.body;
+const postEdit = ({ params, body }, res) => {
+    const { id } = params;
+    const { title, content } = body;
     const board = boards.find((board) => board.id == id);
 
-    if (!board) return res.status(404).send("수정할 게시글이 없습니다.");
+    if (!board) return errorMessage(res);
 
     board.title = title;
     board.content = content;
@@ -54,10 +56,10 @@ const postEdit = (req, res) => {
     res.redirect('/boards/view/' + id);
 };
 
-const postDelete = (req, res) => {
-    const { id } = req.params;
+const postDelete = ({ params }, res) => {
+    const { id } = params;
     const index = boards.findIndex(board => board.id == id);
-    if (index === -1) return res.status(404).send("삭제할 게시글이 없습니다");
+    if (index === -1) return errorMessage(res);
 
     boards.splice(index, 1);
     res.redirect(`/boards`);
