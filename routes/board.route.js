@@ -4,4 +4,8 @@ const boardController = require(`../controllers/board.controller.js`);
 
 router.get(`/`, boardController.getList);
 
+router.get(`/write`, boardController.getWrite);
+router.post(`/write`, boardController.postWrite);
+
+
 module.exports = router;

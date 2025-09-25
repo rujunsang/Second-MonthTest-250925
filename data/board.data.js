@@ -9,3 +9,5 @@ const boards = [
         created_at: "2025-09-25",
     },
 ];
+
+module.exports = boards;

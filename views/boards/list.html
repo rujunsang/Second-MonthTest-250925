@@ -9,6 +9,16 @@
 
 <body>
     <h1>Boards List Page</h1>
+    <ul>
+        {% for board in boards %}
+        <li>
+            <a href="/boards/view/{{ board.id }}">{{ board.title }}</a>
+            ({{ board.user_id }}, {{ board.created_at }})
+        </li>
+        {% endfor %}
+    </ul>
+    <a href="/boards/write">Go Write Page</a><br>
+    <a href="/">Go Main Page</a>
 </body>
 
 </html>
