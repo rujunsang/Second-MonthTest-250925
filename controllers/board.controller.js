@@ -32,4 +32,27 @@ const getView = (req, res) => {
     res.render(`boards/view.html`, { board });
 };
 
-module.exports = { getList, getWrite, postWrite, getView };
+const getEdit = (req, res) => {
+    const { id } = req.params;
+    const board = boards.find((board) => board.id == id);
+    
+    if (!board) return res.status(404).send("수정할 게시글이 없습니다.");
+
+    res.render(`boards/edit.html`, { board });
+};
+const postEdit = (req, res) => {
+    const { id } = req.params;
+    const { title, content } = req.body;
+    const board = boards.find((board) => board.id == id);
+
+    if (!board) return res.status(404).send("수정할 게시글이 없습니다.");
+
+    board.title = title;
+    board.content = content;
+    board.updated_at = new Date().toISOString().slice(0, 10);
+
+    res.redirect('/boards/view/' + id);
+};
+
+
+module.exports = { getList, getWrite, postWrite, getView, getEdit, postEdit };

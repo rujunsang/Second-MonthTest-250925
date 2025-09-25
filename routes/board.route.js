@@ -9,5 +9,8 @@ router.post(`/write`, boardController.postWrite);
 
 router.get(`/view/:id`, boardController.getView);
 
+router.get(`/edit/:id`, boardController.getEdit);
+router.post(`/edit/:id`, boardController.postEdit);
+
 
 module.exports = router;

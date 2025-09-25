@@ -10,11 +10,12 @@
 <body>
     <h1>Boards View Page</h1>
     <ul>
-        <li>유저아이디<br> - {{board.user_id}}</li>
         <li>제목<br> - {{board.title}}</li>
         <li>내용<br> - {{board.content}}</li>
+        <li>유저아이디<br> - {{board.user_id}}</li>
         <li>생성일<br> - {{board.created_at}}</li>
     </ul>
+    <a href="/boards/edit/{{ board.id }}">Go Edit Page</a><br>
     <a href="/boards">Go List Page</a>
 </body>
 
