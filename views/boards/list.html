@@ -14,6 +14,9 @@
         <li>
             <a href="/boards/view/{{ board.id }}">{{ board.title }}</a>
             ({{ board.user_id }}, {{ board.created_at }})
+            <form action="/boards/delete/{{ board.id }}" method="post" style="display:inline;">
+                <button type="submit">Delete</button>
+            </form>
         </li>
         {% endfor %}
     </ul>

@@ -35,7 +35,7 @@ const getView = (req, res) => {
 const getEdit = (req, res) => {
     const { id } = req.params;
     const board = boards.find((board) => board.id == id);
-    
+
     if (!board) return res.status(404).send("수정할 게시글이 없습니다.");
 
     res.render(`boards/edit.html`, { board });
@@ -54,5 +54,13 @@ const postEdit = (req, res) => {
     res.redirect('/boards/view/' + id);
 };
 
+const postDelete = (req, res) => {
+    const { id } = req.params;
+    const index = boards.findIndex(board => board.id == id);
+    if (index === -1) return res.status(404).send("삭제할 게시글이 없습니다");
 
-module.exports = { getList, getWrite, postWrite, getView, getEdit, postEdit };
+    boards.splice(index, 1);
+    res.redirect(`/boards`);
+};
+
+module.exports = { getList, getWrite, postWrite, getView, getEdit, postEdit, postDelete };

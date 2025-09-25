@@ -12,5 +12,6 @@ router.get(`/view/:id`, boardController.getView);
 router.get(`/edit/:id`, boardController.getEdit);
 router.post(`/edit/:id`, boardController.postEdit);
 
+router.post(`/delete/:id`, boardController.postDelete);
 
 module.exports = router;
