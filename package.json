@@ -2,5 +2,17 @@
   "dependencies": {
     "express": "^5.1.0",
     "nunjucks": "^3.2.4"
-  }
+  },
+  "name": "2차 월별평가",
+  "version": "1.0.0",
+  "description": "HTTP 기반 게시판 구현",
+  "main": "server.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
