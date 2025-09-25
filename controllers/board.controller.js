@@ -22,5 +22,14 @@ const postWrite = (req, res) => {
     res.redirect(`/boards`);
 };
 
+const getView = (req, res) => {
+    const { id } = req.params;
+    const board = boards.find((board) => board.id == id);
 
-module.exports = { getList, getWrite, postWrite };
+    if (!board) return res.status(404).send("게시글을 찾을 수 없습니다.");
+
+    board.hit += 1;
+    res.render(`boards/view.html`, { board });
+};
+
+module.exports = { getList, getWrite, postWrite, getView };

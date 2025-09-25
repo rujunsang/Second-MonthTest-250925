@@ -7,5 +7,7 @@ router.get(`/`, boardController.getList);
 router.get(`/write`, boardController.getWrite);
 router.post(`/write`, boardController.postWrite);
 
+router.get(`/view/:id`, boardController.getView);
+
 
 module.exports = router;
